@@ -7,6 +7,7 @@ def detect_traffic(video_path):
     cap = cv2.VideoCapture(video_path)
 
     total_count = 0
+    checked_frames = 0
     frame_no = 0
 
     while cap.isOpened():
@@ -17,10 +18,17 @@ def detect_traffic(video_path):
 
         frame_no += 1
 
-        if frame_no % 30 != 0:
+        # Check only every 100th frame
+        if frame_no % 100 != 0:
             continue
 
-        results = model(frame)
+        checked_frames += 1
+
+        # Stop after checking only 5 frames
+        if checked_frames > 5:
+            break
+
+        results = model(frame, verbose=False)
 
         count = 0
 
@@ -35,13 +43,11 @@ def detect_traffic(video_path):
 
     cap.release()
 
-    avg = total_count // max(frame_no // 30, 1)
+    avg = total_count // max(checked_frames, 1)
 
     if avg < 5:
         return "Traffic is Low"
-
     elif avg < 15:
         return "Traffic is Medium"
-
     else:
         return "Traffic is High"
