@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Traffic Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="hero-section">
+    <div class="overlay"></div>
+
+    <div class="content-box">
+        <h1>🚦 Smart Traffic Detection System</h1>
+        <p>
+            Upload traffic videos and detect whether traffic is
+            Low, Medium, or High using YOLO Vehicle Detection
+        </p>
+
+        <form action="/upload" method="post" enctype="multipart/form-data">
+            <label for="video" class="upload-btn">
+                <input type="file" id="video" name="video" hidden required>
+                📹 Choose Traffic Video
+            </label>
+
+            <button type="submit">Detect Traffic</button>
+        </form>
+
+        {% if result %}
+        <div class="result-box">
+            <h2>{{ result }}</h2>
+        </div>
+
+        <script>
+            let msg = new SpeechSynthesisUtterance("{{ result }}");
+            window.speechSynthesis.speak(msg);
+        </script>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>
